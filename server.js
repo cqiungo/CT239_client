@@ -9,7 +9,7 @@ const app = express();
 const server = createServer(app);
 app.use(cors())
 require('dotenv').config()
-const PORT = process.env.PORT
+const PORT = process.env.PORT || 3002
 var rooms = []
 const io = new Server(server,{
   cors:{

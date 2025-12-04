@@ -8,6 +8,8 @@ const gameState = require('./utils/randomGame');
 const app = express();
 const server = createServer(app);
 app.use(cors())
+require('dotenv').config()
+const PORT = process.env.PORT
 var rooms = []
 const io = new Server(server,{
   cors:{
@@ -128,6 +130,6 @@ app.get('/', (req, res) => {
   res.sendFile(join(__dirname, 'index.html'));
 });
 
-server.listen(3001, () => {
-  console.log('server running at http://localhost:3001');
+server.listen(PORT, () => {
+  console.log('server running at '+`${PORT}`);
 });
